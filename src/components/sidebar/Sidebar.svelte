@@ -1,34 +1,37 @@
-<script>
-  import Button from "./Button.svelte";
-  import FaCreditCard from "svelte-icons/fa/FaCreditCard.svelte";
-  import MdDashboard from "svelte-icons/md/MdDashboard.svelte";
-  import FaUser from "svelte-icons/fa/FaUser.svelte";
-  import image from "$lib/favicon.png";
+<script lang="ts">
+  import { page } from '$app/stores';
+  import Icone from '../icons/Icone.svelte';
+  import type { NomeIcone } from '../icons/Icone.svelte';
+
+  const itens: { href: string; rotulo: string; icone: NomeIcone }[] = [
+    { href: '/', rotulo: 'Geral', icone: 'painel' },
+    { href: '/cards', rotulo: 'Cartões e contas', icone: 'cartao' },
+  ];
+
+  $: atual = $page.url.pathname;
 </script>
 
-<div>
-  <nav class="navbar-root">
-    <img class="profile-picture" src={image} alt="profile_picture" />
-    <Button linkTo="/"><MdDashboard /></Button>
-    <Button linkTo="/login"><FaCreditCard /></Button>
-    <Button linkTo="/register"><FaUser /></Button>
-  </nav>
-</div>
+<nav
+  class="flex shrink-0 items-center gap-1 bg-stone-950 px-4 py-3 text-stone-300 md:h-full md:w-60 md:flex-col md:items-stretch md:gap-1 md:px-3 md:py-6"
+  aria-label="Navegação principal"
+>
+  <a href="/" class="mr-4 flex items-center gap-2.5 px-2 md:mr-0 md:mb-8">
+    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-600 text-white">
+      <Icone nome="carteira" />
+    </span>
+    <span class="hidden text-lg font-semibold tracking-tight text-white sm:inline">Financialize</span>
+  </a>
 
-<style>
-  .profile-picture {
-    width: 5vh;
-    height: 5vh;
-    margin-bottom: 50px;
-  }
-  .navbar-root {
-    background-color: #0b0b0b;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    width: 10vh;
-    min-width: 10vh;
-    height: 100%;
-    align-items: center;
-  }
-</style>
+  {#each itens as item (item.href)}
+    {@const ativo = atual === item.href}
+    <a
+      href={item.href}
+      class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors
+        {ativo ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white'}"
+      aria-current={ativo ? 'page' : undefined}
+    >
+      <Icone nome={item.icone} class={ativo ? 'text-orange-400' : ''} />
+      <span>{item.rotulo}</span>
+    </a>
+  {/each}
+</nav>

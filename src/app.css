@@ -1,6 +1,77 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 
-:root {
-  --font-roboto: "Inter", sans-serif; 
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    @apply bg-stone-100 text-stone-900;
+  }
+}
+
+@layer components {
+  /* Superfícies */
+  .card {
+    @apply rounded-2xl border border-stone-200 bg-white shadow-sm;
+  }
+
+  /* Botões */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-medium transition-colors
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primario {
+    @apply bg-orange-600 text-white hover:bg-orange-700;
+  }
+  .btn-secundario {
+    @apply border border-stone-300 bg-white text-stone-800 hover:bg-stone-50;
+  }
+  .btn-fantasma {
+    @apply px-3 text-stone-600 hover:bg-stone-100 hover:text-stone-900;
+  }
+  .btn-perigo {
+    @apply px-3 text-stone-600 hover:bg-red-50 hover:text-red-700;
+  }
+  .btn-icone {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-stone-500 transition-colors
+      hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-orange-500;
+  }
+
+  /* Formulários */
+  .campo {
+    @apply flex flex-col gap-1.5 text-sm font-medium text-stone-700;
+  }
+  .entrada {
+    @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-[15px] font-normal text-stone-900
+      placeholder:text-stone-400 focus:border-orange-500 focus:outline-none focus:ring-3 focus:ring-orange-500/20;
+  }
+
+  /* Tabelas */
+  .tabela {
+    @apply w-full text-[15px];
+  }
+  .tabela th {
+    @apply px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-stone-500;
+  }
+  .tabela td {
+    @apply px-5 py-3.5 align-middle;
+  }
+  .tabela tbody tr {
+    @apply border-t border-stone-100;
+  }
+  .tabela tbody tr:hover {
+    @apply bg-stone-50/70;
+  }
+  .num,
+  .tabela th.num {
+    @apply text-right tabular-nums whitespace-nowrap;
+  }
 }

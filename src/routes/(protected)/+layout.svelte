@@ -2,19 +2,16 @@
   import Sidebar from "../../components/sidebar/Sidebar.svelte";
 </script>
 
-<div class="div-root">
-  <Sidebar />
-  <slot></slot>
+<div class="min-h-full md:flex">
+  <!-- O fundo escuro acompanha a página toda; o menu fica fixo ao rolar. -->
+  <div class="sticky top-0 z-10 bg-stone-950 md:static md:shrink-0">
+    <div class="md:sticky md:top-0 md:h-screen">
+      <Sidebar />
+    </div>
+  </div>
+  <main class="min-w-0 flex-1">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
+      <slot></slot>
+    </div>
+  </main>
 </div>
-
-<style>
-  .div-root {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    height: 100%;
-    border-width: 10px 10px 10px 0px;
-    border-color: #0b0b0b;
-    border-style: solid;
-  }
-</style>
