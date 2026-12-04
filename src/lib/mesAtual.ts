@@ -10,6 +10,14 @@ export const detalhe = writable<CompetenciaDetalhada | null>(null);
 export const carregando = writable(true);
 export const erro = writable<string | null>(null);
 
+/** Esvazia o que estava na tela (ao trocar de usuário). */
+export function reiniciar() {
+  competencias.set([]);
+  detalhe.set(null);
+  carregando.set(true);
+  erro.set(null);
+}
+
 function lembrar(id: number | null) {
   if (id === null) localStorage.removeItem(CHAVE);
   else localStorage.setItem(CHAVE, String(id));

@@ -14,6 +14,7 @@
     seta: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     alerta: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
     carteira: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M17 12h4v4h-4a2 2 0 0 1 0-4Z"/>',
+    sair: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   } as const;
   export type NomeIcone = keyof typeof caminhos;

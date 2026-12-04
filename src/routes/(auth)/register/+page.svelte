@@ -1,61 +1,66 @@
-<script>
-  import Button from "../../../components/button/Button.svelte";
-  import Input from "../../../components/input/Input.svelte";
+<script lang="ts">
+  import { goto } from '$app/navigation';
+  import { api } from '$lib/api';
+  import { reiniciar } from '$lib/mesAtual';
+  import { iniciarSessao } from '$lib/sessao';
+
+  let nome = '';
+  let email = '';
+  let senha = '';
+  let repetir = '';
+  let erro = '';
+  let enviando = false;
+
+  async function criar() {
+    erro = '';
+    if (senha !== repetir) {
+      erro = 'As senhas não são iguais.';
+      return;
+    }
+    enviando = true;
+    try {
+      const sessao = await api.cadastrar(nome.trim(), email.trim(), senha);
+      reiniciar();
+      iniciarSessao(sessao.token, sessao.usuario);
+      await goto('/');
+    } catch (e) {
+      erro = (e as Error).message;
+    } finally {
+      enviando = false;
+    }
+  }
 </script>
 
-<div class="div-root">
-  <div class="div-form">
-    <form action="?/register" method="POST">
-      <h1>Cadastro</h1>
-      <div>
-        <Input name="name" type="name" required placeholder="Nome" />
-      </div>
-      <div>
-        <Input name="cpf" type="text" required placeholder="CPF" />
-      </div>
-      <div>
-        <Input name="email" type="email" required placeholder="Email" />
-      </div>
-      <div>
-        <Input name="password" type="password" required placeholder="Senha" />
-      </div>
-      <Button type="submit">Cadastrar</Button>
-      <div class="div-register">
-        Já sem conta? <a href="/login">Entrar</a>
-      </div>
-    </form>
-  </div>
-</div>
+<svelte:head><title>Criar conta · Financialize</title></svelte:head>
 
-<style>
-  h1 {
-    text-align: center;
-    margin-top: 0px;
-  }
-  .div-root {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #0b0b0b;
-    width: 100%;
-    height: 100%;
-  }
+<h1 class="text-2xl font-semibold">Criar conta</h1>
+<p class="mt-1 text-stone-500">Seus dados financeiros ficam separados dos de outras contas.</p>
 
-  .div-form {
-    padding: 30px;
-    display: flex;
-    justify-content: center;
-    border-radius: 10px;
-    background-color: white;
-  }
+<form class="mt-6 flex flex-col gap-4" on:submit|preventDefault={criar}>
+  <label class="campo">
+    Nome
+    <input class="entrada" bind:value={nome} required maxlength="200" autocomplete="name" />
+  </label>
+  <label class="campo">
+    E-mail
+    <input class="entrada" type="email" bind:value={email} required autocomplete="email" />
+  </label>
+  <label class="campo">
+    Senha <span class="font-normal text-stone-500">(mínimo 8 caracteres)</span>
+    <input class="entrada" type="password" bind:value={senha} required minlength="8" autocomplete="new-password" />
+  </label>
+  <label class="campo">
+    Repita a senha
+    <input class="entrada" type="password" bind:value={repetir} required minlength="8" autocomplete="new-password" />
+  </label>
 
-  .div-register {
-    margin-top: 10px;
-    text-align: center;
-  }
+  {#if erro}
+    <p class="rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800" role="alert">{erro}</p>
+  {/if}
 
-  a {
-    text-decoration: none;
-    color: blue;
-  }
-</style>
+  <button class="btn btn-primario mt-2" disabled={enviando}>{enviando ? 'Criando…' : 'Criar conta'}</button>
+</form>
+
+<p class="mt-6 text-center text-[15px] text-stone-600">
+  Já tem conta? <a href="/login" class="font-medium text-orange-700 hover:underline">Entrar</a>
+</p>

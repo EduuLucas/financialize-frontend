@@ -1,18 +1,52 @@
-<script>
-    import { Logo } from "$lib";
-    import Button from "../../../components/button/Button.svelte";
-    import Input from "../../../components/input/Input.svelte";
-    import Login from "./(components)/login.svelte";
+<script lang="ts">
+  import { goto } from '$app/navigation';
+  import { api } from '$lib/api';
+  import { reiniciar } from '$lib/mesAtual';
+  import { iniciarSessao } from '$lib/sessao';
+
+  let email = '';
+  let senha = '';
+  let erro = '';
+  let enviando = false;
+
+  async function entrar() {
+    erro = '';
+    enviando = true;
+    try {
+      const sessao = await api.login(email.trim(), senha);
+      reiniciar();
+      iniciarSessao(sessao.token, sessao.usuario);
+      await goto('/');
+    } catch (e) {
+      erro = (e as Error).message;
+    } finally {
+      enviando = false;
+    }
+  }
 </script>
 
-<div class="w-full h-full flex flex-row">
-    <div class="bg-black p-10 flex-1 text-white flex flex-col justify-between items-center">
-        <div class="w-full h-full flex flex-1 justify-center items-center ">
-            <img src={Logo} alt="logo" class="w-fit h-fit"/>
-        </div>
-        <Login/>
-    </div>
-    <div class="bg-white p-4 hidden md:flex md:flex-2">
-        
-    </div>
-</div>
+<svelte:head><title>Entrar · Financialize</title></svelte:head>
+
+<h1 class="text-2xl font-semibold">Entrar</h1>
+<p class="mt-1 text-stone-500">Use o e-mail e a senha da sua conta.</p>
+
+<form class="mt-6 flex flex-col gap-4" on:submit|preventDefault={entrar}>
+  <label class="campo">
+    E-mail
+    <input class="entrada" type="email" bind:value={email} required autocomplete="email" />
+  </label>
+  <label class="campo">
+    Senha
+    <input class="entrada" type="password" bind:value={senha} required autocomplete="current-password" />
+  </label>
+
+  {#if erro}
+    <p class="rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800" role="alert">{erro}</p>
+  {/if}
+
+  <button class="btn btn-primario mt-2" disabled={enviando}>{enviando ? 'Entrando…' : 'Entrar'}</button>
+</form>
+
+<p class="mt-6 text-center text-[15px] text-stone-600">
+  Ainda não tem conta? <a href="/register" class="font-medium text-orange-700 hover:underline">Criar conta</a>
+</p>

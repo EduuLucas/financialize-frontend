@@ -1,5 +1,8 @@
 // Cliente do financialize-backend. Os tipos espelham o backend (src/repositorio.ts e src/domain/calculos.ts).
+import { goto } from '$app/navigation';
 import { env } from '$env/dynamic/public';
+import { lerToken, limparSessao } from './sessao';
+import type { UsuarioLogado } from './sessao';
 
 const BASE = env.PUBLIC_API_URL ?? 'http://localhost:3000';
 
@@ -75,16 +78,29 @@ export type DadosReceita = Omit<Receita, 'id' | 'competenciaId'>;
 
 export class ErroApi extends Error {}
 
+/** Rotas que respondem 401 por senha errada, e não por sessão vencida. */
+const SEM_SESSAO = ['/login', '/cadastro'];
+
 async function chamar<T>(metodo: string, caminho: string, corpo?: unknown): Promise<T> {
+  const token = lerToken();
+  const cabecalhos: Record<string, string> = {};
+  if (corpo !== undefined) cabecalhos['Content-Type'] = 'application/json';
+  if (token) cabecalhos.Authorization = `Bearer ${token}`;
+
   let resposta: Response;
   try {
     resposta = await fetch(`${BASE}${caminho}`, {
       method: metodo,
-      headers: corpo === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers: cabecalhos,
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
     });
   } catch {
     throw new ErroApi(`Não foi possível falar com o backend em ${BASE}. Ele está rodando?`);
+  }
+  if (resposta.status === 401 && !SEM_SESSAO.includes(caminho)) {
+    limparSessao();
+    await goto('/login');
+    throw new ErroApi('Sua sessão terminou. Entre de novo.');
   }
   if (!resposta.ok) {
     const erro = await resposta.json().catch(() => ({}));
@@ -93,7 +109,17 @@ async function chamar<T>(metodo: string, caminho: string, corpo?: unknown): Prom
   return resposta.status === 204 ? (undefined as T) : resposta.json();
 }
 
+export interface Sessao {
+  token: string;
+  usuario: UsuarioLogado;
+}
+
 export const api = {
+  login: (email: string, senha: string) => chamar<Sessao>('POST', '/login', { email, senha }),
+  cadastrar: (nome: string, email: string, senha: string) => chamar<Sessao>('POST', '/cadastro', { nome, email, senha }),
+  eu: () => chamar<UsuarioLogado>('GET', '/eu'),
+  logout: () => chamar<void>('POST', '/logout'),
+
   listas: () => chamar<Lista[]>('GET', '/listas'),
   criarLista: (nome: string, tipo: TipoLista) => chamar<Lista>('POST', '/listas', { nome, tipo }),
   renomearLista: (id: number, nome: string) => chamar<void>('PATCH', `/listas/${id}`, { nome }),
