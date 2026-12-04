@@ -2,6 +2,7 @@
   import { createEventDispatcher } from 'svelte';
   import type { DadosLancamento, Lancamento } from '$lib/api';
   import { centavosParaCampo, lerCentavos } from '$lib/dinheiro';
+  import { categorias, criarCategoria } from '$lib/categorias';
 
   /** Preenche o formulário para edição; sem ele, é um lançamento novo. */
   export let inicial: Lancamento | null = null;
@@ -18,6 +19,7 @@
   let parcelaAtual = inicial?.parcelaAtual ?? 1;
   let totalParcelas = inicial?.totalParcelas && inicial.totalParcelas > 1 ? inicial.totalParcelas : 2;
   let data = inicial?.data ?? '';
+  let categoriaId: number | null = inicial?.categoriaId ?? null;
   let erro = '';
   let campoDescricao: HTMLInputElement;
 
@@ -26,6 +28,24 @@
     { valor: 'parcelado', rotulo: 'Parcelado' },
     { valor: 'recorrente', rotulo: 'Recorrente' },
   ];
+
+  const NOVA = 'nova';
+
+  /** Troca de categoria; a opção "Nova categoria…" pede o nome, cria e já seleciona. */
+  async function escolherCategoria(e: Event) {
+    const select = e.target as HTMLSelectElement;
+    if (select.value === NOVA) {
+      const nome = prompt('Nome da nova categoria:')?.trim();
+      try {
+        if (nome) categoriaId = (await criarCategoria(nome)).id;
+      } catch (falha) {
+        erro = (falha as Error).message;
+      }
+      select.value = categoriaId === null ? '' : String(categoriaId);
+    } else {
+      categoriaId = select.value ? Number(select.value) : null;
+    }
+  }
 
   function enviar() {
     const valorCentavos = lerCentavos(valor);
@@ -40,7 +60,7 @@
         : tipo === 'avista'
           ? { parcelaAtual: 1, totalParcelas: 1 }
           : { parcelaAtual, totalParcelas };
-    dispatch('salvar', { descricao: descricao.trim(), valorCentavos, ...parcelas, data: data || null });
+    dispatch('salvar', { descricao: descricao.trim(), valorCentavos, ...parcelas, data: data || null, categoriaId });
     if (!inicial) {
       descricao = '';
       valor = '';
@@ -64,6 +84,16 @@
     <label class="campo w-44">
       Data <span class="font-normal text-stone-400">(opcional)</span>
       <input type="date" class="entrada" bind:value={data} />
+    </label>
+    <label class="campo w-48">
+      Categoria
+      <select class="entrada" value={categoriaId === null ? '' : String(categoriaId)} on:change={escolherCategoria}>
+        <option value="">Sem categoria</option>
+        {#each $categorias as c (c.id)}
+          <option value={String(c.id)}>{c.nome}</option>
+        {/each}
+        <option value={NOVA}>＋ Nova categoria…</option>
+      </select>
     </label>
   </div>
 

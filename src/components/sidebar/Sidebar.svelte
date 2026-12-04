@@ -8,6 +8,7 @@
   const itens: { href: string; rotulo: string; icone: NomeIcone }[] = [
     { href: '/', rotulo: 'Geral', icone: 'painel' },
     { href: '/cards', rotulo: 'Cartões e contas', icone: 'cartao' },
+    { href: '/analise', rotulo: 'Análise', icone: 'grafico' },
   ];
 
   $: atual = $page.url.pathname;
@@ -31,9 +32,11 @@
       class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors
         {ativo ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white'}"
       aria-current={ativo ? 'page' : undefined}
+      aria-label={item.rotulo}
+      title={item.rotulo}
     >
       <Icone nome={item.icone} class={ativo ? 'text-orange-400' : ''} />
-      <span>{item.rotulo}</span>
+      <span class="hidden sm:inline">{item.rotulo}</span>
     </a>
   {/each}
 

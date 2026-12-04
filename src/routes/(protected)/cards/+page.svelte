@@ -4,12 +4,18 @@
   import type { Fatura, Lancamento, TipoLista } from '$lib/api';
   import { formatarCentavos, formatarData } from '$lib/dinheiro';
   import { carregando, carregar, detalhe, executar } from '$lib/mesAtual';
+  import { carregarCategorias, categorias, corDaCategoria } from '$lib/categorias';
   import SeletorMes from '../../../components/finance/SeletorMes.svelte';
   import FormLancamento from '../../../components/finance/FormLancamento.svelte';
   import Status from '../../../components/finance/Status.svelte';
   import Icone from '../../../components/icons/Icone.svelte';
 
-  onMount(() => carregar());
+  onMount(() => {
+    carregar();
+    carregarCategorias().catch(() => {});
+  });
+
+  $: corPorId = new Map($categorias.map((c) => [c.id, corDaCategoria(c.cor)]));
 
   $: resumoPorFatura = new Map(($detalhe?.resumo.faturas ?? []).map((r) => [r.faturaId, r]));
 
@@ -98,6 +104,7 @@
               <tr>
                 <th>Descrição</th>
                 <th class="num">Valor</th>
+                <th>Categoria</th>
                 <th>Parcela</th>
                 <th class="num">Saldo</th>
                 <th>Data</th>
@@ -109,7 +116,7 @@
               {#each f.lancamentos as l (l.id)}
                 {#if editandoId === l.id}
                   <tr class="bg-orange-50/50 hover:bg-orange-50/50!">
-                    <td colspan="7" class="py-5!">
+                    <td colspan="8" class="py-5!">
                       <FormLancamento
                         inicial={l}
                         rotuloBotao="Salvar"
@@ -129,6 +136,25 @@
                       {/if}
                     </td>
                     <td class="num font-medium">{formatarCentavos(l.valorCentavos)}</td>
+                    <td>
+                      <span class="inline-flex items-center gap-2">
+                        <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:{l.categoriaId === null ? '#d6d3d1' : (corPorId.get(l.categoriaId) ?? '#d6d3d1')}" aria-hidden="true"></span>
+                        <select
+                          class="max-w-36 cursor-pointer rounded-md bg-transparent py-1 pr-1 text-[15px] text-stone-700 hover:bg-stone-100 focus:outline-2 focus:outline-orange-500"
+                          value={l.categoriaId === null ? '' : String(l.categoriaId)}
+                          aria-label="Categoria de {l.descricao}"
+                          on:change={(e) => {
+                            const v = e.currentTarget.value;
+                            executar(() => api.atualizarLancamento(l.id, { categoriaId: v ? Number(v) : null }));
+                          }}
+                        >
+                          <option value="">Sem categoria</option>
+                          {#each $categorias as c (c.id)}
+                            <option value={String(c.id)}>{c.nome}</option>
+                          {/each}
+                        </select>
+                      </span>
+                    </td>
                     <td class="whitespace-nowrap">
                       {#if l.totalParcelas === null}
                         <span class="inline-flex items-center gap-1 text-sky-800"><Icone nome="repetir" tamanho={15} /> Recorrente</span>
@@ -155,7 +181,7 @@
                 {/if}
               {:else}
                 <tr class="hover:bg-transparent!">
-                  <td colspan="7" class="py-8! text-center text-[15px] text-stone-500">Nenhum lançamento neste mês.</td>
+                  <td colspan="8" class="py-8! text-center text-[15px] text-stone-500">Nenhum lançamento neste mês.</td>
                 </tr>
               {/each}
             </tbody>

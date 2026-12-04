@@ -2,6 +2,7 @@
   // Traços no estilo Lucide (24×24, stroke). Um só lugar para todos os ícones do app.
   const caminhos = {
     painel: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+    grafico: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-7"/>',
     cartao: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/>',
     esquerda: '<path d="m15 18-6-6 6-6"/>',
     direita: '<path d="m9 18 6-6-6-6"/>',

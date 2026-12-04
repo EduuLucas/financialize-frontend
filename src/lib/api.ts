@@ -28,6 +28,23 @@ export interface Lancamento {
   totalParcelas: number | null;
   data: string | null;
   pago: boolean;
+  categoriaId: number | null;
+}
+
+export interface Categoria {
+  id: number;
+  nome: string;
+  /** Posição na paleta dos gráficos (0 a 7); 8 = sem cor própria. */
+  cor: number;
+}
+
+/** Um mês no relatório dos gráficos. categoriaId null = sem categoria. */
+export interface MesNoRelatorio {
+  mes: string;
+  competenciaId: number;
+  gastos: number;
+  receitas: number;
+  porCategoria: { categoriaId: number | null; total: number }[];
 }
 
 export interface Receita {
@@ -130,6 +147,12 @@ export const api = {
   competencia: (id: number) => chamar<CompetenciaDetalhada>('GET', `/competencias/${id}`),
   criarProximaCompetencia: (id: number) => chamar<Competencia>('POST', `/competencias/${id}/proxima`),
   excluirCompetencia: (id: number) => chamar<void>('DELETE', `/competencias/${id}`),
+
+  categorias: () => chamar<Categoria[]>('GET', '/categorias'),
+  criarCategoria: (nome: string) => chamar<Categoria>('POST', '/categorias', { nome }),
+  renomearCategoria: (id: number, nome: string) => chamar<void>('PATCH', `/categorias/${id}`, { nome }),
+  excluirCategoria: (id: number) => chamar<void>('DELETE', `/categorias/${id}`),
+  relatorio: () => chamar<MesNoRelatorio[]>('GET', '/relatorio'),
 
   marcarFatura: (id: number, paga: boolean) => chamar<void>('PATCH', `/faturas/${id}`, { paga }),
 
