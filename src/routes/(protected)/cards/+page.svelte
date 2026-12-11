@@ -52,7 +52,7 @@
 <SeletorMes titulo="Cartões e contas" subtitulo="Os lançamentos de cada cartão e das contas fixas neste mês." />
 
 {#if $carregando && !$detalhe}
-  <p class="text-stone-500">Carregando…</p>
+  <p class="text-neutral-500">Carregando</p>
 {:else if $detalhe}
   <div class="flex flex-col gap-8">
     {#each $detalhe.faturas as f (f.id)}
@@ -60,12 +60,12 @@
       <section id="lista-{f.listaId}" class="card scroll-mt-6 overflow-hidden">
         <header class="flex flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-6">
           <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl {f.lista.tipo === 'fixas' ? 'bg-sky-100 text-sky-800' : 'bg-orange-100 text-orange-800'}">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100 text-neutral-600">
               <Icone nome={f.lista.tipo === 'fixas' ? 'repetir' : 'cartao'} />
             </span>
             <div>
-              <h2 class="text-lg font-semibold leading-tight">{f.lista.nome}</h2>
-              <p class="text-sm text-stone-500">{f.lista.tipo === 'fixas' ? 'Contas fixas' : 'Cartão de crédito'}</p>
+              <h2 class="text-lg font-medium leading-tight tracking-tight">{f.lista.nome}</h2>
+              <p class="text-sm text-neutral-500">{f.lista.tipo === 'fixas' ? 'Contas fixas' : 'Cartão de crédito'}</p>
             </div>
           </div>
           <div class="flex items-center gap-1">
@@ -82,25 +82,25 @@
         </header>
 
         {#if r}
-          <dl class="mx-5 mt-4 grid grid-cols-3 divide-x divide-stone-200 rounded-xl bg-stone-50 sm:mx-6">
+          <dl class="mx-5 mt-4 grid grid-cols-3 divide-x divide-neutral-900/10 rounded-[10px] border border-neutral-900/10 bg-neutral-50 sm:mx-6">
             <div class="px-4 py-3">
-              <dt class="text-sm text-stone-500">Pendente</dt>
-              <dd class="text-xl font-semibold tabular-nums">{formatarCentavos(r.pendente)}</dd>
+              <dt class="text-sm text-neutral-500">Pendente</dt>
+              <dd class="text-xl font-medium tabular-nums">{formatarCentavos(r.pendente)}</dd>
             </div>
             <div class="px-4 py-3">
-              <dt class="text-sm text-stone-500">Saldo parcelado</dt>
-              <dd class="text-xl font-semibold tabular-nums text-stone-700">{formatarCentavos(r.saldoParcelado)}</dd>
+              <dt class="text-sm text-neutral-500">Saldo parcelado</dt>
+              <dd class="text-xl font-medium tabular-nums text-neutral-700">{formatarCentavos(r.saldoParcelado)}</dd>
             </div>
             <div class="px-4 py-3">
-              <dt class="text-sm text-stone-500">Termina este mês</dt>
-              <dd class="text-xl font-semibold tabular-nums text-stone-700">{formatarCentavos(r.diminutivo)}</dd>
+              <dt class="text-sm text-neutral-500">Termina este mês</dt>
+              <dd class="text-xl font-medium tabular-nums text-neutral-700">{formatarCentavos(r.diminutivo)}</dd>
             </div>
           </dl>
         {/if}
 
         <div class="relative mt-4 overflow-x-auto">
           <table class="tabela">
-            <thead class="border-y border-stone-100 bg-stone-50">
+            <thead class="border-y border-neutral-100 bg-neutral-50">
               <tr>
                 <th>Descrição</th>
                 <th class="num">Valor</th>
@@ -115,7 +115,7 @@
             <tbody>
               {#each f.lancamentos as l (l.id)}
                 {#if editandoId === l.id}
-                  <tr class="bg-orange-50/50 hover:bg-orange-50/50!">
+                  <tr class="bg-neutral-50 hover:bg-neutral-50!">
                     <td colspan="8" class="py-5!">
                       <FormLancamento
                         inicial={l}
@@ -132,7 +132,7 @@
                     <td class="min-w-44 font-medium">
                       {l.descricao}
                       {#if restantes(l) === 1}
-                        <span class="ml-1.5 rounded-md bg-orange-100 px-1.5 py-0.5 text-xs font-semibold text-orange-800" title="Termina este mês: não volta no próximo">termina</span>
+                        <span class="ml-2 font-mono text-xs font-normal text-amber-700" title="Termina este mês: não volta no próximo">termina</span>
                       {/if}
                     </td>
                     <td class="num font-medium">{formatarCentavos(l.valorCentavos)}</td>
@@ -140,7 +140,7 @@
                       <span class="inline-flex items-center gap-2">
                         <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:{l.categoriaId === null ? '#d6d3d1' : (corPorId.get(l.categoriaId) ?? '#d6d3d1')}" aria-hidden="true"></span>
                         <select
-                          class="max-w-36 cursor-pointer rounded-md bg-transparent py-1 pr-1 text-[15px] text-stone-700 hover:bg-stone-100 focus:outline-2 focus:outline-orange-500"
+                          class="max-w-36 cursor-pointer rounded-md bg-transparent py-1 pr-1 text-sm text-neutral-700 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-orange-700"
                           value={l.categoriaId === null ? '' : String(l.categoriaId)}
                           aria-label="Categoria de {l.descricao}"
                           on:change={(e) => {
@@ -157,15 +157,15 @@
                     </td>
                     <td class="whitespace-nowrap">
                       {#if l.totalParcelas === null}
-                        <span class="inline-flex items-center gap-1 text-sky-800"><Icone nome="repetir" tamanho={15} /> Recorrente</span>
+                        <span class="inline-flex items-center gap-1.5 text-neutral-600"><Icone nome="repetir" tamanho={16} /> Recorrente</span>
                       {:else if l.totalParcelas === 1}
-                        <span class="text-stone-600">À vista</span>
+                        <span class="text-neutral-600">À vista</span>
                       {:else}
-                        <span class="font-medium tabular-nums">{l.parcelaAtual}/{l.totalParcelas}</span>
+                        <span class="font-mono text-[13px] tabular-nums">{l.parcelaAtual}/{l.totalParcelas}</span>
                       {/if}
                     </td>
-                    <td class="num text-stone-600">{restantes(l) > 0 ? formatarCentavos(l.valorCentavos * restantes(l)) : '—'}</td>
-                    <td class="whitespace-nowrap text-stone-600">{formatarData(l.data) || '—'}</td>
+                    <td class="num text-neutral-600">{restantes(l) > 0 ? formatarCentavos(l.valorCentavos * restantes(l)) : '—'}</td>
+                    <td class="whitespace-nowrap text-neutral-600">{formatarData(l.data) || '—'}</td>
                     <td>
                       <Status
                         ativo={l.pago}
@@ -181,21 +181,21 @@
                 {/if}
               {:else}
                 <tr class="hover:bg-transparent!">
-                  <td colspan="8" class="py-8! text-center text-[15px] text-stone-500">Nenhum lançamento neste mês.</td>
+                  <td colspan="8" class="py-8! text-center text-sm text-neutral-500">Nenhum lançamento neste mês.</td>
                 </tr>
               {/each}
             </tbody>
           </table>
         </div>
 
-        <div class="border-t border-stone-100 px-5 py-4 sm:px-6">
+        <div class="border-t border-neutral-100 px-5 py-4 sm:px-6">
           {#if adicionandoEm === f.id}
             <FormLancamento
               on:salvar={(e) => executar(() => api.criarLancamento(f.id, { ...e.detail, pago: false }))}
               on:cancelar={() => (adicionandoEm = null)}
             />
           {:else}
-            <button class="btn btn-fantasma -ml-3 text-orange-700! hover:bg-orange-50!" on:click={() => (adicionandoEm = f.id)}>
+            <button class="btn btn-fantasma -ml-3 text-orange-700! hover:bg-neutral-100!" on:click={() => (adicionandoEm = f.id)}>
               <Icone nome="mais" tamanho={18} /> Adicionar lançamento
             </button>
           {/if}
@@ -203,8 +203,8 @@
       </section>
     {/each}
 
-    <form class="rounded-2xl border-2 border-dashed border-stone-300 p-5 sm:p-6" on:submit|preventDefault={criarLista}>
-      <h2 class="mb-3 text-lg font-semibold">Nova lista</h2>
+    <form class="rounded-xl border border-dashed border-neutral-900/20 p-5 sm:p-6" on:submit|preventDefault={criarLista}>
+      <h2 class="mb-3 text-lg font-medium tracking-tight">Nova lista</h2>
       <div class="flex flex-wrap items-end gap-3">
         <label class="campo min-w-48 flex-1">
           Nome

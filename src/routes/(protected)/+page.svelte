@@ -59,7 +59,7 @@
 <SeletorMes titulo="Geral" subtitulo="Quanto falta pagar, quanto falta receber e o que sobra no mês." />
 
 {#if $carregando && !$detalhe}
-  <p class="text-stone-500">Carregando…</p>
+  <p class="text-neutral-500">Carregando</p>
 {:else if $detalhe && resumo}
   <!-- Indicadores -->
   <section class="mb-10 grid grid-cols-1 gap-4 lg:grid-cols-3" aria-label="Indicadores">
@@ -68,56 +68,56 @@
       data-indicador="Resultante esperado"
     >
       <div>
-        <p class="text-[15px] font-medium text-stone-600">Resultante esperado</p>
+        <p class="text-sm text-neutral-500">Resultante esperado</p>
         <p
-          class="mt-3 text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl"
+          class="mt-3 text-4xl font-medium tracking-[-0.02em] tabular-nums sm:text-5xl"
           class:text-emerald-700={resumo.resultanteEsperado > 0}
           class:text-red-700={resumo.resultanteEsperado < 0}
           data-valor
         >
           {formatarCentavos(resumo.resultanteEsperado)}
         </p>
-        <p class="mt-3 text-[15px] leading-relaxed text-stone-500">
+        <p class="mt-3 text-sm leading-relaxed text-neutral-500">
           O que sobra se tudo o que está pendente for recebido e pago.
         </p>
       </div>
-      <dl class="mt-6 space-y-2 border-t border-stone-100 pt-4 text-[15px]">
+      <dl class="mt-6 space-y-2 border-t border-neutral-100 pt-4 text-sm">
         <div class="flex justify-between gap-4">
-          <dt class="text-stone-500">A receber</dt>
+          <dt class="text-neutral-500">A receber</dt>
           <dd class="font-medium tabular-nums">{formatarCentavos(resumo.aReceber)}</dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="text-stone-500">− Gastos do mês</dt>
+          <dt class="text-neutral-500">− Gastos do mês</dt>
           <dd class="font-medium tabular-nums">{formatarCentavos(resumo.gastosTotais)}</dd>
         </div>
       </dl>
     </div>
 
     <div class="card p-6" data-indicador="Gastos do mês">
-      <p class="text-[15px] font-medium text-stone-600">Gastos do mês</p>
-      <p class="mt-2 text-3xl font-semibold tracking-tight tabular-nums" data-valor>{formatarCentavos(resumo.gastosTotais)}</p>
-      <p class="mt-2 text-sm text-stone-500">Falta pagar nas listas com fatura em aberto</p>
+      <p class="text-sm text-neutral-500">Gastos do mês</p>
+      <p class="mt-2 text-3xl font-medium tracking-[-0.02em] tabular-nums" data-valor>{formatarCentavos(resumo.gastosTotais)}</p>
+      <p class="mt-2 text-sm text-neutral-500">Falta pagar nas listas com fatura em aberto</p>
     </div>
 
     <div class="card p-6" data-indicador="A receber">
-      <p class="text-[15px] font-medium text-stone-600">A receber</p>
-      <p class="mt-2 text-3xl font-semibold tracking-tight tabular-nums" data-valor>{formatarCentavos(resumo.aReceber)}</p>
-      <p class="mt-2 text-sm text-stone-500">
-        Já recebido: <span class="font-medium text-stone-700 tabular-nums" data-indicador="Já recebido"><span data-valor>{formatarCentavos(resumo.recebido)}</span></span>
+      <p class="text-sm text-neutral-500">A receber</p>
+      <p class="mt-2 text-3xl font-medium tracking-tight tabular-nums" data-valor>{formatarCentavos(resumo.aReceber)}</p>
+      <p class="mt-2 text-sm text-neutral-500">
+        Já recebido: <span class="font-medium text-neutral-700 tabular-nums" data-indicador="Já recebido"><span data-valor>{formatarCentavos(resumo.recebido)}</span></span>
       </p>
     </div>
 
     <div class="card p-6 lg:col-span-2" data-indicador="Gastos futuros esperados">
       <div class="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p class="text-[15px] font-medium text-stone-600">Previsão de gastos do próximo mês</p>
-          <p class="mt-2 text-3xl font-semibold tracking-tight tabular-nums" data-valor>{formatarCentavos(resumo.gastosFuturos)}</p>
-          <p class="mt-2 text-sm text-stone-500">Gastos do mês menos o que termina agora</p>
+          <p class="text-sm text-neutral-500">Previsão de gastos do próximo mês</p>
+          <p class="mt-2 text-3xl font-medium tracking-tight tabular-nums" data-valor>{formatarCentavos(resumo.gastosFuturos)}</p>
+          <p class="mt-2 text-sm text-neutral-500">Gastos do mês menos o que termina agora</p>
         </div>
-        <div class="rounded-xl bg-orange-50 px-4 py-3 text-right" data-indicador="Diminutivos">
-          <p class="text-sm font-medium text-orange-900">Terminam este mês</p>
-          <p class="mt-1 text-xl font-semibold text-orange-950 tabular-nums" data-valor>{formatarCentavos(resumo.diminutivos)}</p>
-          <p class="mt-0.5 text-xs text-orange-900/70">à vista e últimas parcelas</p>
+        <div class="rounded-[10px] border border-neutral-900/10 bg-neutral-50 px-4 py-3 text-right" data-indicador="Diminutivos">
+          <p class="text-sm text-neutral-500">Terminam este mês</p>
+          <p class="mt-1 text-xl font-medium tabular-nums" data-valor>{formatarCentavos(resumo.diminutivos)}</p>
+          <p class="mt-0.5 text-xs text-neutral-500">à vista e últimas parcelas</p>
         </div>
       </div>
     </div>
@@ -127,8 +127,8 @@
   <section class="card mb-8 overflow-hidden">
     <header class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
       <div>
-        <h2 class="text-lg font-semibold">Listas do mês</h2>
-        <p class="text-sm text-stone-500">Fatura paga sai dos gastos do mês e da previsão.</p>
+        <h2 class="text-lg font-medium">Listas do mês</h2>
+        <p class="text-sm text-neutral-500">Fatura paga sai dos gastos do mês e da previsão.</p>
       </div>
       <a href="/cards" class="btn btn-secundario">
         Ver lançamentos <Icone nome="seta" tamanho={18} />
@@ -136,7 +136,7 @@
     </header>
     <div class="relative overflow-x-auto">
       <table class="tabela">
-        <thead class="bg-stone-50">
+        <thead class="bg-neutral-50">
           <tr>
             <th>Lista</th>
             <th class="num">Pendente</th>
@@ -150,12 +150,12 @@
             {@const fatura = faturaPorId.get(f.faturaId)}
             <tr class:opacity-60={f.paga}>
               <td class="whitespace-nowrap">
-                <a class="font-medium hover:text-orange-700 hover:underline" href="/cards#lista-{f.listaId}">{fatura?.lista.nome}</a>
-                <span class="ml-1 text-sm text-stone-400">{fatura?.lista.tipo === 'fixas' ? 'contas fixas' : 'cartão'}</span>
+                <a class="font-medium hover:underline" href="/cards#lista-{f.listaId}">{fatura?.lista.nome}</a>
+                <span class="ml-1 text-sm text-neutral-400">{fatura?.lista.tipo === 'fixas' ? 'contas fixas' : 'cartão'}</span>
               </td>
               <td class="num font-medium">{formatarCentavos(f.pendente)}</td>
-              <td class="num text-stone-600">{formatarCentavos(f.saldoParcelado)}</td>
-              <td class="num text-stone-600">{formatarCentavos(f.diminutivo)}</td>
+              <td class="num text-neutral-600">{formatarCentavos(f.saldoParcelado)}</td>
+              <td class="num text-neutral-600">{formatarCentavos(f.diminutivo)}</td>
               <td class="text-right">
                 <Status
                   ativo={f.paga}
@@ -168,7 +168,7 @@
             </tr>
           {/each}
         </tbody>
-        <tfoot class="border-t border-stone-200 bg-stone-50 font-semibold">
+        <tfoot class="border-t border-neutral-200 bg-neutral-50 font-medium">
           <tr>
             <td class="whitespace-nowrap px-5 py-3.5">Total em aberto</td>
             <td class="num px-5 py-3.5">{formatarCentavos(resumo.gastosTotais)}</td>
@@ -185,8 +185,8 @@
   <section class="card overflow-hidden">
     <header class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
       <div>
-        <h2 class="text-lg font-semibold">Receitas</h2>
-        <p class="text-sm text-stone-500">As recorrentes são copiadas para o próximo mês na virada.</p>
+        <h2 class="text-lg font-medium">Receitas</h2>
+        <p class="text-sm text-neutral-500">As recorrentes são copiadas para o próximo mês na virada.</p>
       </div>
       {#if !mostrarForm}
         <button class="btn btn-primario" on:click={() => (mostrarForm = true)}>
@@ -197,7 +197,7 @@
 
     {#if mostrarForm}
       <form
-        class="flex flex-wrap items-end gap-3 border-t border-stone-100 bg-stone-50 px-5 py-4 sm:px-6"
+        class="flex flex-wrap items-end gap-3 border-t border-neutral-100 bg-neutral-50 px-5 py-4 sm:px-6"
         on:submit|preventDefault={adicionarReceita}
       >
         <label class="campo min-w-48 flex-1">
@@ -209,8 +209,8 @@
           Valor
           <input class="entrada text-right" bind:value={valor} required inputmode="decimal" placeholder="0,00" />
         </label>
-        <label class="flex items-center gap-2 py-3 text-[15px] text-stone-700">
-          <input type="checkbox" class="h-5 w-5 accent-orange-600" bind:checked={recorrente} />
+        <label class="flex items-center gap-2 py-3 text-sm text-neutral-700">
+          <input type="checkbox" class="h-5 w-5 accent-orange-700" bind:checked={recorrente} />
           Recorrente
         </label>
         <div class="flex gap-2">
@@ -222,7 +222,7 @@
 
     <div class="relative overflow-x-auto">
       <table class="tabela">
-        <thead class="bg-stone-50">
+        <thead class="bg-neutral-50">
           <tr>
             <th>Descrição</th>
             <th class="num">Valor</th>
@@ -252,11 +252,11 @@
                   aria-checked={r.recorrente}
                   aria-label="{r.descricao} recorrente"
                   title="Clique para alterar"
-                  class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition-colors
-                    {r.recorrente ? 'border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100' : 'border-stone-200 bg-white text-stone-500 hover:bg-stone-50'}"
+                  class="-mx-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm transition-colors duration-150 hover:bg-neutral-100
+                    {r.recorrente ? 'text-neutral-900' : 'text-neutral-500'}"
                   on:click={() => executar(() => api.atualizarReceita(r.id, { recorrente: !r.recorrente }))}
                 >
-                  {#if r.recorrente}<Icone nome="repetir" tamanho={15} /> Todo mês{:else}Só este mês{/if}
+                  {#if r.recorrente}<Icone nome="repetir" tamanho={16} class="text-neutral-500" /> Todo mês{:else}Só este mês{/if}
                 </button>
               </td>
               <td>
@@ -280,10 +280,10 @@
             </tr>
           {:else}
             <tr>
-              <td colspan="5" class="py-10! text-center text-[15px] text-stone-500">
+              <td colspan="5" class="py-10! text-center text-sm text-neutral-500">
                 Nenhuma receita neste mês.
                 {#if !mostrarForm}
-                  <button class="ml-1 font-medium text-orange-700 hover:underline" on:click={() => (mostrarForm = true)}>Adicionar a primeira</button>
+                  <button class="ml-1 text-orange-700 hover:underline" on:click={() => (mostrarForm = true)}>Adicionar a primeira</button>
                 {/if}
               </td>
             </tr>

@@ -82,7 +82,7 @@
       <input class="entrada text-right" bind:value={valor} required inputmode="decimal" placeholder="0,00" />
     </label>
     <label class="campo w-44">
-      Data <span class="font-normal text-stone-400">(opcional)</span>
+      Data <span class="text-neutral-400">(opcional)</span>
       <input type="date" class="entrada" bind:value={data} />
     </label>
     <label class="campo w-48">
@@ -100,11 +100,11 @@
   <div class="flex flex-wrap items-end gap-3">
     <fieldset class="campo">
       <legend class="mb-1.5">Tipo</legend>
-      <div class="inline-flex rounded-xl border border-stone-300 bg-white p-1">
+      <div class="inline-flex rounded-[10px] border border-neutral-900/15 bg-white p-1">
         {#each tipos as t (t.valor)}
           <label
-            class="cursor-pointer rounded-lg px-3.5 py-1.5 text-[15px] font-medium transition-colors
-              {tipo === t.valor ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}"
+            class="cursor-pointer rounded-md px-3 py-1 text-sm font-medium transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-orange-700
+              {tipo === t.valor ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'}"
           >
             <input type="radio" class="sr-only" bind:group={tipo} value={t.valor} />
             {t.rotulo}
@@ -132,5 +132,5 @@
     </div>
   </div>
 
-  {#if erro}<p class="text-[15px] text-red-700" role="alert">{erro}</p>{/if}
+  {#if erro}<p class="text-sm text-red-700" role="alert">{erro}</p>{/if}
 </form>

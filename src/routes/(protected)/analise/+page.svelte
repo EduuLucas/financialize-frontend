@@ -104,20 +104,20 @@
 <SeletorMes titulo="Análise" subtitulo="Para onde o dinheiro vai e como os meses se comparam." />
 
 {#if $carregando && !$detalhe}
-  <p class="text-stone-500">Carregando…</p>
+  <p class="text-neutral-500">Carregando</p>
 {:else if $detalhe && atual}
   <!-- Números grandes -->
-  <section class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores do mês">
+  <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores do mês">
     <div class="card p-6" data-indicador="Gasto no mês">
-      <p class="text-[15px] font-medium text-stone-600">Gasto no mês</p>
-      <p class="mt-2 text-3xl font-semibold tracking-tight tabular-nums" data-valor>{formatarCentavos(atual.gastos)}</p>
-      <p class="mt-2 text-sm text-stone-500" data-variacao>
+      <p class="text-sm text-neutral-500">Gasto no mês</p>
+      <p class="mt-2 text-3xl font-medium tracking-[-0.02em] tabular-nums" data-valor>{formatarCentavos(atual.gastos)}</p>
+      <p class="mt-2 text-sm text-neutral-500" data-variacao>
         {#if variacao === null}
           Sem mês anterior para comparar
         {:else if Math.abs(variacao) < 0.005}
           Igual a {mesCurto(anterior?.mes ?? '')}
         {:else}
-          <span class="inline-flex items-center gap-1 font-medium text-stone-700">
+          <span class="inline-flex items-center gap-1 font-medium text-neutral-700">
             <span aria-hidden="true">{variacao > 0 ? '▲' : '▼'}</span>
             {pct(variacao)} {variacao > 0 ? 'acima' : 'abaixo'}
           </span>
@@ -127,38 +127,38 @@
     </div>
 
     <div class="card p-6" data-indicador="Maior categoria">
-      <p class="text-[15px] font-medium text-stone-600">Maior categoria</p>
+      <p class="text-sm text-neutral-500">Maior categoria</p>
       {#if maior}
-        <p class="mt-2 flex items-center gap-2.5 text-3xl font-semibold tracking-tight">
+        <p class="mt-2 flex items-center gap-2.5 text-3xl font-medium tracking-[-0.02em]">
           <span class="h-3.5 w-3.5 shrink-0 rounded-full" style="background:{corDe(maior.categoriaId)}" aria-hidden="true"></span>
           <span class="truncate" data-valor>{nomeDe(maior.categoriaId)}</span>
         </p>
-        <p class="mt-2 text-sm text-stone-500">
-          <span class="font-medium tabular-nums text-stone-700">{formatarCentavos(maior.total)}</span>
+        <p class="mt-2 text-sm text-neutral-500">
+          <span class="font-medium tabular-nums text-neutral-700">{formatarCentavos(maior.total)}</span>
           · {atual.gastos > 0 ? pct(maior.total / atual.gastos) : '0%'} dos gastos
         </p>
       {:else}
-        <p class="mt-2 text-3xl font-semibold tracking-tight text-stone-400" data-valor>—</p>
-        <p class="mt-2 text-sm text-stone-500">Nenhum gasto categorizado</p>
+        <p class="mt-2 text-3xl font-medium tracking-[-0.02em] text-neutral-400" data-valor>—</p>
+        <p class="mt-2 text-sm text-neutral-500">Nenhum gasto categorizado</p>
       {/if}
     </div>
 
     <div class="card p-6" data-indicador="Parte da renda">
-      <p class="text-[15px] font-medium text-stone-600">Parte da renda gasta</p>
-      <p class="mt-2 text-3xl font-semibold tracking-tight tabular-nums" data-valor>
+      <p class="text-sm text-neutral-500">Parte da renda gasta</p>
+      <p class="mt-2 text-3xl font-medium tracking-[-0.02em] tabular-nums" data-valor>
         {parteDaRenda === null ? '—' : pct(parteDaRenda)}
       </p>
-      <p class="mt-2 text-sm text-stone-500">
+      <p class="mt-2 text-sm text-neutral-500">
         {parteDaRenda === null ? 'Sem receitas neste mês' : `de ${formatarCentavos(atual.receitas)} em receitas`}
       </p>
     </div>
 
     <div class="card p-6" data-indicador="Sem categoria">
-      <p class="text-[15px] font-medium text-stone-600">Sem categoria</p>
-      <p class="mt-2 text-3xl font-semibold tracking-tight tabular-nums" data-valor>{formatarCentavos(semCategoria)}</p>
-      <p class="mt-2 text-sm text-stone-500">
+      <p class="text-sm text-neutral-500">Sem categoria</p>
+      <p class="mt-2 text-3xl font-medium tracking-[-0.02em] tabular-nums" data-valor>{formatarCentavos(semCategoria)}</p>
+      <p class="mt-2 text-sm text-neutral-500">
         {#if semCategoria > 0}
-          <a href="/cards" class="font-medium text-orange-700 hover:underline">Categorizar em Cartões e contas</a>
+          <a href="/cards" class="text-orange-700 hover:underline">Categorizar em Cartões e contas</a>
         {:else}
           Tudo categorizado
         {/if}
@@ -167,42 +167,42 @@
   </section>
 
   <!-- Gastos por categoria -->
-  <section class="card mb-8 p-5 sm:p-6">
-    <h2 class="text-lg font-semibold">Gastos por categoria</h2>
-    <p class="mb-5 text-sm text-stone-500">Tudo que foi lançado em {nomeDoMes(atual.mes)}, pago ou não.</p>
+  <section class="card mb-6 p-5 sm:p-6">
+    <h2 class="text-lg font-medium tracking-tight">Gastos por categoria</h2>
+    <p class="mb-5 text-sm text-neutral-500">Tudo que foi lançado em {nomeDoMes(atual.mes)}, pago ou não.</p>
     {#if barras.length > 0}
       <BarrasCategorias itens={barras} total={atual.gastos} />
     {:else}
-      <p class="py-6 text-center text-[15px] text-stone-500">Nenhum gasto neste mês.</p>
+      <p class="py-6 text-center text-sm text-neutral-500">Nenhum gasto neste mês.</p>
     {/if}
   </section>
 
   <!-- Evolução -->
-  <div class="mb-8 grid grid-cols-1 gap-8 2xl:grid-cols-2">
+  <div class="mb-8 grid grid-cols-1 gap-6 2xl:grid-cols-[3fr_2fr]">
     <section class="card p-5 sm:p-6">
-      <h2 class="text-lg font-semibold">Receitas e gastos por mês</h2>
-      <p class="mb-5 text-sm text-stone-500">Até {JANELA} meses, terminando em {nomeDoMes(atual.mes)}.</p>
+      <h2 class="text-lg font-medium tracking-tight">Receitas e gastos por mês</h2>
+      <p class="mb-5 text-sm text-neutral-500">Até {JANELA} meses, terminando em {nomeDoMes(atual.mes)}.</p>
       <EvolucaoMensal meses={janela} destaque={atual.mes} />
     </section>
 
     <section class="card p-5 sm:p-6">
-      <h2 class="text-lg font-semibold">Categorias ao longo dos meses</h2>
-      <p class="mb-5 text-sm text-stone-500">Como o gasto de cada mês se divide.</p>
+      <h2 class="text-lg font-medium tracking-tight">Categorias ao longo dos meses</h2>
+      <p class="mb-5 text-sm text-neutral-500">Como o gasto de cada mês se divide.</p>
       <PilhaCategorias meses={janela} {camadas} destaque={atual.mes} />
     </section>
   </div>
 
   <!-- Gerenciar categorias -->
   <section class="card p-5 sm:p-6">
-    <h2 class="text-lg font-semibold">Categorias</h2>
-    <p class="mb-4 text-sm text-stone-500">Defina a categoria de cada gasto em Cartões e contas.</p>
+    <h2 class="text-lg font-medium tracking-tight">Categorias</h2>
+    <p class="mb-4 text-sm text-neutral-500">Defina a categoria de cada gasto em Cartões e contas.</p>
     <ul class="mb-5 flex flex-wrap gap-2">
       {#each $categorias as c (c.id)}
-        <li class="flex items-center gap-1 rounded-full border border-stone-200 bg-white py-1 pl-3 pr-1 text-[15px]">
+        <li class="flex items-center gap-1 rounded-lg border border-neutral-900/10 bg-white py-0.5 pl-3 pr-0.5 text-sm">
           <span class="h-2.5 w-2.5 rounded-full" style="background:{corDaCategoria(c.cor)}" aria-hidden="true"></span>
-          <span class="ml-1.5 font-medium">{c.nome}</span>
-          <button class="btn-icone p-1.5!" on:click={() => renomear(c.id, c.nome)} aria-label="Renomear {c.nome}" title="Renomear"><Icone nome="lapis" tamanho={15} /></button>
-          <button class="btn-icone p-1.5! hover:bg-red-50! hover:text-red-700!" on:click={() => excluir(c.id, c.nome)} aria-label="Excluir {c.nome}" title="Excluir"><Icone nome="lixo" tamanho={15} /></button>
+          <span class="ml-1.5">{c.nome}</span>
+          <button class="btn-icone p-1.5!" on:click={() => renomear(c.id, c.nome)} aria-label="Renomear {c.nome}" title="Renomear"><Icone nome="lapis" tamanho={16} /></button>
+          <button class="btn-icone p-1.5! hover:bg-red-50! hover:text-red-700!" on:click={() => excluir(c.id, c.nome)} aria-label="Excluir {c.nome}" title="Excluir"><Icone nome="lixo" tamanho={16} /></button>
         </li>
       {/each}
     </ul>

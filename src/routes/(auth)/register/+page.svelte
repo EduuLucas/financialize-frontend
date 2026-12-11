@@ -33,8 +33,8 @@
 
 <svelte:head><title>Criar conta · Financialize</title></svelte:head>
 
-<h1 class="text-2xl font-semibold">Criar conta</h1>
-<p class="mt-1 text-stone-500">Seus dados financeiros ficam separados dos de outras contas.</p>
+<h1 class="text-2xl font-medium tracking-tight">Criar conta</h1>
+<p class="mt-1 text-sm text-neutral-500">Seus dados financeiros ficam separados dos de outras contas.</p>
 
 <form class="mt-6 flex flex-col gap-4" on:submit|preventDefault={criar}>
   <label class="campo">
@@ -46,7 +46,7 @@
     <input class="entrada" type="email" bind:value={email} required autocomplete="email" />
   </label>
   <label class="campo">
-    Senha <span class="font-normal text-stone-500">(mínimo 8 caracteres)</span>
+    Senha <span class="font-normal text-neutral-500">(mínimo 8 caracteres)</span>
     <input class="entrada" type="password" bind:value={senha} required minlength="8" autocomplete="new-password" />
   </label>
   <label class="campo">
@@ -55,12 +55,12 @@
   </label>
 
   {#if erro}
-    <p class="rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800" role="alert">{erro}</p>
+    <p class="rounded-[10px] border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800" role="alert">{erro}</p>
   {/if}
 
-  <button class="btn btn-primario mt-2" disabled={enviando}>{enviando ? 'Criando…' : 'Criar conta'}</button>
+  <button class="btn btn-primario mt-2" disabled={enviando}>{enviando ? 'Criando' : 'Criar conta'}</button>
 </form>
 
-<p class="mt-6 text-center text-[15px] text-stone-600">
+<p class="mt-6 text-center text-sm text-neutral-600">
   Já tem conta? <a href="/login" class="font-medium text-orange-700 hover:underline">Entrar</a>
 </p>

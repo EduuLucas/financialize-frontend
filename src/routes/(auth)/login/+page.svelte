@@ -27,8 +27,8 @@
 
 <svelte:head><title>Entrar · Financialize</title></svelte:head>
 
-<h1 class="text-2xl font-semibold">Entrar</h1>
-<p class="mt-1 text-stone-500">Use o e-mail e a senha da sua conta.</p>
+<h1 class="text-2xl font-medium tracking-tight">Entrar</h1>
+<p class="mt-1 text-sm text-neutral-500">Use o e-mail e a senha da sua conta.</p>
 
 <form class="mt-6 flex flex-col gap-4" on:submit|preventDefault={entrar}>
   <label class="campo">
@@ -41,12 +41,12 @@
   </label>
 
   {#if erro}
-    <p class="rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800" role="alert">{erro}</p>
+    <p class="rounded-[10px] border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800" role="alert">{erro}</p>
   {/if}
 
-  <button class="btn btn-primario mt-2" disabled={enviando}>{enviando ? 'Entrando…' : 'Entrar'}</button>
+  <button class="btn btn-primario mt-2" disabled={enviando}>{enviando ? 'Entrando' : 'Entrar'}</button>
 </form>
 
-<p class="mt-6 text-center text-[15px] text-stone-600">
+<p class="mt-6 text-center text-sm text-neutral-600">
   Ainda não tem conta? <a href="/register" class="font-medium text-orange-700 hover:underline">Criar conta</a>
 </p>

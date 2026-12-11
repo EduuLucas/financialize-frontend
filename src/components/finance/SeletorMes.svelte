@@ -44,13 +44,13 @@
 
 <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
   <div>
-    <h1 class="text-3xl font-semibold tracking-tight text-stone-900">{titulo}</h1>
-    {#if subtitulo}<p class="mt-1 text-[15px] text-stone-500">{subtitulo}</p>{/if}
+    <h1 class="text-3xl font-medium tracking-[-0.02em] text-neutral-900">{titulo}</h1>
+    {#if subtitulo}<p class="mt-1 text-sm text-neutral-500">{subtitulo}</p>{/if}
   </div>
 
   {#if atual}
     <div class="flex flex-wrap items-center gap-2">
-      <div class="flex items-center rounded-xl border border-stone-300 bg-white shadow-sm">
+      <div class="flex items-center rounded-[10px] border border-neutral-900/15 bg-white">
         <button
           class="btn-icone rounded-r-none"
           disabled={!anterior}
@@ -61,7 +61,7 @@
           <Icone nome="esquerda" />
         </button>
         <select
-          class="cursor-pointer appearance-none border-x border-stone-200 bg-transparent px-4 py-2 text-center text-[15px] font-semibold text-stone-900 focus:outline-none"
+          class="cursor-pointer appearance-none border-x border-neutral-900/10 bg-transparent px-4 py-1.5 text-center text-sm font-medium text-neutral-900 focus:outline-none"
           value={atual.id}
           on:change={trocar}
           aria-label="Mês"
@@ -99,7 +99,7 @@
 </header>
 
 {#if $erro}
-  <div class="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[15px] text-red-800" role="alert">
+  <div class="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
     <Icone nome="alerta" class="mt-0.5" />
     <p class="flex-1">{$erro}</p>
     <button class="text-red-700 hover:text-red-900" on:click={() => erro.set(null)} aria-label="Fechar aviso">
@@ -110,11 +110,9 @@
 
 {#if !atual && $competencias.length === 0}
   <div class="card mx-auto max-w-lg p-8 text-center">
-    <span class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
-      <Icone nome="carteira" tamanho={24} />
-    </span>
-    <h2 class="text-xl font-semibold">Comece pelo primeiro mês</h2>
-    <p class="mt-2 text-[15px] text-stone-500">
+    <Icone nome="carteira" tamanho={24} class="mx-auto mb-4 text-orange-700" />
+    <h2 class="text-xl font-medium tracking-tight">Comece pelo primeiro mês</h2>
+    <p class="mt-2 text-sm text-neutral-500">
       Escolha o mês que você quer controlar. Depois, cada novo mês é criado a partir do anterior.
     </p>
     <form class="mt-6 flex flex-wrap items-end justify-center gap-3" on:submit|preventDefault={criarPrimeiro}>

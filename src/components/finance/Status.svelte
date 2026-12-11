@@ -1,6 +1,5 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import Icone from '../icons/Icone.svelte';
 
   /** Estado atual: true = concluído (pago/recebido). */
   export let ativo: boolean;
@@ -18,13 +17,10 @@
   aria-checked={ativo}
   aria-label="{item}: {ativo ? rotuloAtivo : rotuloInativo}. Clique para alterar."
   title="Clique para marcar como {ativo ? rotuloInativo.toLowerCase() : rotuloAtivo.toLowerCase()}"
-  class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-sm font-medium transition-colors
-    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500
-    {ativo
-    ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-    : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}"
+  class="-mx-2 inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-2 py-1 text-sm transition-colors duration-150 hover:bg-neutral-100
+    {ativo ? 'text-neutral-600' : 'text-neutral-900'}"
   on:click={() => dispatch('alternar', !ativo)}
 >
-  <Icone nome={ativo ? 'check' : 'relogio'} tamanho={15} />
+  <span class="h-2 w-2 shrink-0 rounded-full {ativo ? 'bg-emerald-600' : 'bg-amber-500'}" aria-hidden="true"></span>
   {ativo ? rotuloAtivo : rotuloInativo}
 </button>
